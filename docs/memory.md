@@ -181,10 +181,18 @@ titanic/
 │   └── EDA.ipynb           # exploración inicial — nunca va a producción
 ├── src/
 │   ├── constants.py        # seeds, umbrales, parámetros fijos — sin magic numbers
+│   ├── eda.py              # análisis exploratorio reproducible → figuras + eda_results.json
 │   ├── features/           # ingeniería de variables
-│   │   └── __init__.py
+│   │   ├── __init__.py
+│   │   └── build_features.py  # pipeline sklearn anti-leakage (ADR 004)
 │   ├── models/             # entrenamiento, evaluación, inferencia
-│   │   └── __init__.py
+│   │   ├── __init__.py
+│   │   ├── train.py        # entrena/compara 4 modelos con CV, selecciona por F1
+│   │   ├── audit.py        # auditoría del modelo ganador (confusión, errores, leakage)
+│   │   └── predict.py      # inferencia → submission de Kaggle
+│   ├── report/             # generación del reporte
+│   │   ├── __init__.py
+│   │   └── build_report.py # arma el HTML autocontenido desde los JSON + figuras
 │   └── utils/              # helpers transversales
 │       ├── __init__.py
 │       ├── db.py           # [por crear] conexiones a PostgreSQL y Neo4j
@@ -214,6 +222,8 @@ titanic/
 | 002 | 2026-06-30 | Resolver Titanic con un **crew de 6 agentes** (EDA → features → modelado → revisión → comunicación → QA) con loop de reentrenamiento revisor↔científico | un solo script monolítico; notebook único | separación de responsabilidades, auditoría independiente del modelo, reproducibilidad verificada por un agente revisor | ✅ Vigente |
 | 003 | 2026-06-30 | Agregar **xgboost 3.3** (+ `joblib`, runtime `libomp`) a las dependencias | quedarse solo con sklearn (HistGradientBoosting como sustituto) | solicitado explícitamente por el dueño del proyecto como modelo candidato a comparar; aprobación senior registrada aquí conforme a Regla 5 de `ai_workflow.md` | ✅ Vigente |
 | 004 | 2026-06-30 | Pipeline de features como `ColumnTransformer`/`Pipeline` de sklearn fiteado **dentro** de cada fold de CV | imputar/escalar sobre el dataset completo antes de CV | evita **data leakage**; garantiza que el mismo preprocesamiento aplique a train y al test de Kaggle | ✅ Vigente |
+| 005 | 2026-06-30 | Agregar módulos `src/eda.py`, `src/models/{train,audit,predict}.py` y paquete `src/report/` | un único script monolítico en `src/` | un módulo por responsabilidad del crew (ADR 002); facilita revisión, reuso y trazabilidad | ✅ Vigente |
+| 006 | 2026-06-30 | Agregar `.gitignore` estándar dd3tech y dejar de trackear `data/raw/Titanic-Dataset.csv` | seguir trackeando datos crudos | la constitución prohíbe commitear datos; el CSV ya estaba en el commit inicial. Se deja de trackear hacia adelante (purgarlo del historial requiere reescritura + decisión senior) | ✅ Vigente |
 
 ---
 
