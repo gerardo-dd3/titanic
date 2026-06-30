@@ -1,0 +1,17 @@
+[project]
+name = "titanic"
+version = "0.1.0"
+description = "Predecir quiénes sobrevivieron al Titanic"
+authors = [{ name = "Gerardo G" }]
+requires-python = ">=3.14.5"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.14.5"
+strict = true

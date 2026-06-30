@@ -1,0 +1,14 @@
+# — core —
+pandas
+numpy
+scikit-learn
+
+# — viz —
+matplotlib
+seaborn
+
+# — dev —
+pytest
+ruff
+mypy
+jupyter
