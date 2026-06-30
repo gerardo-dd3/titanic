@@ -2,6 +2,8 @@
 pandas
 numpy
 scikit-learn
+joblib          # serialización de modelos entrenados (.joblib)
+xgboost         # gradient boosting — ver docs/memory.md ADR 003 (requiere libomp en macOS)
 
 # — viz —
 matplotlib
