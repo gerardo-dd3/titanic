@@ -1,0 +1,53 @@
+# ===========================================================================
+# .gitignore — estándar mínimo dd3tech (ver docs/constitution.md → Estándares de Git)
+# Regla: este archivo solo puede hacerse MÁS restrictivo, nunca más permisivo.
+# ===========================================================================
+
+# --- Entornos virtuales ---
+.venv/
+venv/
+env/
+conda-env/
+
+# --- Cache de Python y herramientas ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Datos: NUNCA al repo (van al entorno aprobado / S3) ---
+data/raw/*
+data/processed/*
+data/external/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+# --- Artefactos generados: van a S3, no al repo ---
+outputs/*
+!outputs/.gitkeep
+
+# --- Modelos entrenados: van a S3 ---
+*.joblib
+*.pkl
+*.h5
+*.pt
+
+# --- Credenciales y configuración sensible ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+aws-config.json
+~/.aws/credentials
+
+# --- IDE, SO y herramientas locales ---
+.DS_Store
+.idea/
+.vscode/
+.claude/
